@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621187178532de84f9090307a6d74fa4, type: 3}
+  m_Name: "\u77ED\u5251"
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentItemSO
+  ItemName: "\u4E00\u628A\u751F\u9508\u7684\u77ED\u5251"
+  ItemDescription: "\u4F3C\u4E4E\u4E0D\u662F\u5F88\u950B\u5229"
+  itemType: 0
+  itemIconKey: 0
+  BuyPrice: 50
+  MaxStack: 99
+  RarityWeight: 100
+  category: 0
+  weaponType: 1
+  statBlock:
+    MaxHP: 0
+    MaxMP: 0
+    PAtk: 20
+    PDef: 0
+    MAtk: 0
+    MDef: 0
+    Speed: 5
+    Accuracy: 0
+    Evasion: 0

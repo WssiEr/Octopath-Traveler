@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 774ae4e7e998dd848ab073d372708586, type: 3}
+  m_Name: Item Icon Set SO
+  m_EditorClassIdentifier: Assembly-CSharp::ItemIconSetSO
+  itemIconEntries:
+  - itemIconKey: 0
+    icon: {fileID: 21300000, guid: e5576bb0e407dcc4f9bca9d4e4772976, type: 3}
+  - itemIconKey: 1
+    icon: {fileID: 21300000, guid: 17e8cb5910873494796baded7f627bf0, type: 3}
+  - itemIconKey: 2
+    icon: {fileID: 21300000, guid: 1d9c392e99f3541828a57e3e10d38eef, type: 3}
+  - itemIconKey: 3
+    icon: {fileID: 21300000, guid: 41d399e184d93f840b267b20351bfff3, type: 3}
+  - itemIconKey: 4
+    icon: {fileID: 21300000, guid: b5d143db8e05f474fbff1b382877ec6e, type: 3}

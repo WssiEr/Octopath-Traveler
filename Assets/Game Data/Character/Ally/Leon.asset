@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42a4dd844de23a7458316dd7a2d82062, type: 3}
+  m_Name: Leon
+  m_EditorClassIdentifier: Assembly-CSharp::AllyDefinitionSO
+  ID: Leon
+  Name: "\u91CC\u6602"
+  Portrait: {fileID: 463951968, guid: 7df3e2e8a1fb24977b31196b82d158a3, type: 3}
+  baseLevel: 10
+  BaseStats:
+    MaxHP: 200
+    MaxMP: 50
+    PAtk: 20
+    PDef: 20
+    MAtk: 10
+    MDef: 10
+    Speed: 10
+    Accuracy: 10
+    Evasion: 10
+  fieldAnimator: {fileID: 22100000, guid: 103acf4752e66f744abc787340b9b1ea, type: 2}
+  battleAnimator: {fileID: 0}
+  Job: 1
+  globalGrowthConfigSO: {fileID: 11400000, guid: 6dce6702241bda841ad54d963364dc46, type: 2}
+  growthProfile:
+    HP: 0
+    MP: 0
+    PAtk: 0
+    PDef: 0
+    MAtk: 0
+    MDef: 0
+    Speed: 0
+  EquipableWeaponType: 01000000
+  InitialEquipment:
+  - slot: 0
+    item: {fileID: 11400000, guid: cfe0265c418b6ac498f5858ceea36db4, type: 2}
+  - slot: 7
+    item: {fileID: 11400000, guid: da876940503f9b149a9602763554c571, type: 2}
