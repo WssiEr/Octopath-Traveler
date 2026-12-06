@@ -17,14 +17,14 @@ MonoBehaviour:
   Portrait: {fileID: 21300000, guid: 81dd73ab8dbf145498172ba8b8b7743a, type: 3}
   baseLevel: 1
   BaseStats:
-    MaxHP: 0
-    MaxMP: 0
-    PAtk: 0
-    PDef: 0
-    MAtk: 0
-    MDef: 0
-    Speed: 0
-    Accuracy: 0
-    Evasion: 0
+    MaxHP: 100
+    MaxMP: 100
+    PAtk: 100
+    PDef: 100
+    MAtk: 100
+    MDef: 100
+    Speed: 10
+    Accuracy: 10
+    Evasion: 10
   fieldAnimator: {fileID: 0}
-  battleAnimator: {fileID: 0}
+  battleAnimator: {fileID: 22100000, guid: 41d5db850351ca347b77fc5940290b67, type: 2}

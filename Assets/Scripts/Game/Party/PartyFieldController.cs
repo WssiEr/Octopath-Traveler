@@ -7,8 +7,9 @@ using UnityEngine;
 
 public class PartyFieldController : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private Transform followersParent;
+    [Header("References")] [SerializeField]
+    private Transform followersParent;
+
     [SerializeField] private GameObject fieldFollowerPrefab;
     [SerializeField] private Transform playerTrans;
 
@@ -16,7 +17,7 @@ public class PartyFieldController : MonoBehaviour
     [SerializeField] private float followSpeed = 5f;
 
     [SerializeField] private float zOffset = 0.01f;
-    [SerializeField] private float sampleMinDistance = 0.05f;//最小采样值
+    [SerializeField] private float sampleMinDistance = 0.05f; //最小采样值
     private List<Vector3> trail = new();
     private List<FieldFollower> fieldFollowers = new();
 
@@ -37,6 +38,7 @@ public class PartyFieldController : MonoBehaviour
             followers.MoveTo(ApplyFollowerOffset(targetPos, i), followSpeed);
         }
     }
+
     #endregion
 
 
@@ -65,6 +67,7 @@ public class PartyFieldController : MonoBehaviour
 
             accumulated += dist;
         }
+
         return trail[^1];
     }
 
@@ -88,6 +91,7 @@ public class PartyFieldController : MonoBehaviour
         {
             fieldFollowers[i].SetupFollower(partyMembers[i + 1]);
         }
+
         RebuildTrailAndSnapFollowers();
     }
 
@@ -114,6 +118,7 @@ public class PartyFieldController : MonoBehaviour
             trail.Add(leaderPos);
             return;
         }
+
         float dist = Vector3.Distance(leaderPos, trail[0]);
         if (dist > sampleMinDistance)
         {
@@ -135,5 +140,22 @@ public class PartyFieldController : MonoBehaviour
             fieldFollowers[i].SnapTo(ApplyFollowerOffset(playerTrans.position, i));
 
         UpdateLeaderTrail();
+    }
+
+    public void SetPlayerActive(bool active)
+    {
+        playerTrans.gameObject.SetActive(active);
+    }
+
+    public void ClearFollowers()
+    {
+        foreach (var follower in fieldFollowers)
+        {
+            if (follower != null)
+                Destroy(follower.gameObject);
+        }
+
+        fieldFollowers.Clear();
+        trail.Clear();
     }
 }

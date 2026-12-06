@@ -335,8 +335,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 20%
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e5d7af9daa42956478db91f1e4fb5879, type: 2}
-  m_sharedMaterial: {fileID: 6866902441415675604, guid: e5d7af9daa42956478db91f1e4fb5879, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6d3affd08336c1a48b6ba78e35594031, type: 2}
+  m_sharedMaterial: {fileID: 6023721481961258198, guid: 6d3affd08336c1a48b6ba78e35594031, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -472,8 +472,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u65B0\u624B\u5251"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e5d7af9daa42956478db91f1e4fb5879, type: 2}
-  m_sharedMaterial: {fileID: 6866902441415675604, guid: e5d7af9daa42956478db91f1e4fb5879, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6d3affd08336c1a48b6ba78e35594031, type: 2}
+  m_sharedMaterial: {fileID: 6023721481961258198, guid: 6d3affd08336c1a48b6ba78e35594031, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

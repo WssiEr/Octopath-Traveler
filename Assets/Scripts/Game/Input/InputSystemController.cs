@@ -13,7 +13,6 @@ using SFrameWork.Event;
 
 public class InputSystemController : Singleton<InputSystemController>, IEventReceiver<GameModeChangeEvent>
 {
-
     private static CharacterInputActions _inputActions;
     public static CharacterInputActions InputActions => _inputActions;
 
@@ -93,11 +92,27 @@ public class InputSystemController : Singleton<InputSystemController>, IEventRec
     public bool GetMenuPressed()
     {
         if (!_isInitialized)
-            return false;   
+            return false;
         return _inputActions.UI.Menu.WasPressedThisFrame() || _inputActions.Player.Menu.WasPressedThisFrame();
     }
 
+    public Vector2 GetNavigateInput()
+    {
+        if (!_isInitialized || _currentMap != ActiveMap.UI)
+            return Vector2.zero;
+        return _inputActions.UI.Navigate.ReadValue<Vector2>();
+    }
+
+
+    public bool GetUISubmitPressed()
+    {
+        if (!_isInitialized || _currentMap != ActiveMap.UI)
+            return false;
+        return _inputActions.UI.Submit.WasPressedThisFrame();
+    }
+
     #region 事件实现
+
     /// <summary>
     /// 响应事件总线分发的事件。
     /// </summary>
@@ -123,6 +138,7 @@ public class InputSystemController : Singleton<InputSystemController>, IEventRec
                 break;
         }
     }
+
     #endregion
 
     /// <summary>
@@ -143,5 +159,4 @@ public class InputSystemController : Singleton<InputSystemController>, IEventRec
                 return ActiveMap.Player;
         }
     }
-
 }

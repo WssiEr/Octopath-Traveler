@@ -43,17 +43,16 @@ public class ActionBase : MonoBehaviour
     {
         //TODO: 触发逻辑 如果触发就重写这个逻辑
 
-        Execute(interactor);
+        Execute();
     }
 
     /// <summary>
     /// 执行路径行动的具体效果。
     /// </summary>
-    /// <param name="context">执行上下文</param>
-    public virtual void Execute(object context = null)
+    public virtual void Execute()
     {
-
     }
+
     /// <summary>
     /// 判断交互角色职业是否满足行动要求。
     /// </summary>
@@ -63,18 +62,15 @@ public class ActionBase : MonoBehaviour
     {
         if (MatchJob == PlayerJob.Any) return true;
         return interactor.Job == MatchJob;
-
     }
-
-
 }
 
 [Serializable]
 public struct ActionCommandInfo
 {
-    public string DisplayName;// DisplayName 字段
+    public string DisplayName; // DisplayName 字段
 
-    public Sprite Icon;// Icon 字段
+    public Sprite Icon; // Icon 字段
 
-    public int Order;// Order 字段
+    public int Order; // Order 字段
 }

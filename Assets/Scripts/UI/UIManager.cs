@@ -5,12 +5,14 @@
 
 using UnityEngine;
 using SFrameWork.Event;
-public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
+
+public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>, IEventReceiver<GameModeChangeEvent>
 {
-    [Header("根节点与特殊面板引用")]
-    [SerializeField, Tooltip("探索模式下显示的总体 UI 根节点")]
+    [Header("根节点与特殊面板引用")] [SerializeField, Tooltip("探索模式下显示的总体 UI 根节点")]
     public GameObject fieldUIroot;
-    [SerializeField]private GameObject mainPanel;
+
+    [Header("Battle UI")] public GameObject battleUiRoot;
+    [SerializeField] private GameObject mainPanel;
 
     private readonly Dictionary<Type, PanelController> _panelControllerDict = new();
     private readonly List<PanelController> _allPanelList = new();
@@ -37,7 +39,7 @@ public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
         {
             _allPanelList.Add(panel);
             if (panel.PanelActionType is null)
-                continue;//修改点
+                continue; //修改点
             _panelControllerDict.Add(panel.PanelActionType, panel);
         }
     }
@@ -53,7 +55,7 @@ public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
             return;
         if (input.GetUICancelPressed())
             HandleGlobalCancelInput(mode);
-        if(input.GetMenuPressed())
+        if (input.GetMenuPressed())
             HandleGlobalMenuInput(mode);
     }
 
@@ -62,11 +64,18 @@ public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
     {
         if (TryHandleCancelByActivePanel())
             return;
-        if (!IsAnyPanelActive())
+
+        if (IsAnyPanelActive())
+        {
+            GameModeManager.Instance.RequestChangeMode(GameMode.Explore);
+            CloseAllPanel();
             return;
-        
-        GameModeManager.Instance.RequestChangeMode(GameMode.Explore);
-        CloseAllPanel();
+        }
+
+        if (currentMode == GameMode.InteractionMenu)
+        {
+            GameModeManager.Instance.RequestChangeMode(GameMode.Explore);
+        }
     }
 
     private void HandleGlobalMenuInput(GameMode currentMode)
@@ -78,11 +87,12 @@ public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
             GameModeManager.Instance.RequestChangeMode(GameMode.Explore);
             return;
         }
-        if(currentMode == GameMode.InteractionMenu)
+
+        if (currentMode == GameMode.InteractionMenu)
             return;
-        if(IsAnyPanelActive())
+        if (IsAnyPanelActive())
             return;
-        
+
         GameModeManager.Instance.RequestChangeMode(GameMode.Pause);
         mainPanel.SetActive(true);
     }
@@ -105,13 +115,16 @@ public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
     void OnEnable()
     {
         EventBus.Subscribe<PanelRequestEvent>(this);
+        EventBus.Subscribe<GameModeChangeEvent>(this);
     }
+
     /// <summary>
     /// 禁用对象时取消事件注册并清理状态。
     /// </summary>
     void OnDisable()
     {
         EventBus.Unsubscribe<PanelRequestEvent>(this);
+        EventBus.Unsubscribe<GameModeChangeEvent>(this);
     }
 
     /// <summary>
@@ -125,6 +138,7 @@ public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
             if (panel.gameObject.activeSelf)
                 return true;
         }
+
         return false;
     }
 
@@ -138,7 +152,6 @@ public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
         {
             panel.gameObject.SetActive(false);
         }
-
     }
 
     /// <summary>
@@ -153,8 +166,19 @@ public class UIManager : MonoBehaviour, IEventReceiver<PanelRequestEvent>
             if (panel.HandleCancelInput())
                 return true;
         }
-        return false;
 
+        return false;
     }
 
+    private void ApplyUIRootMode(GameMode mode)
+    {
+        bool isBattle = mode == GameMode.Battle;
+        fieldUIroot.SetActive(!isBattle);
+        battleUiRoot.SetActive(isBattle);
+    }
+
+    public void OnEvent(GameModeChangeEvent evt)
+    {
+        ApplyUIRootMode(evt.newMode);
+    }
 }

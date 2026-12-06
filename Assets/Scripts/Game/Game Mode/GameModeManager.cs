@@ -24,6 +24,9 @@ public class GameModeManager : Singleton<GameModeManager>
     {
         base.Awake();
         CurrentGameMode = defaultMode;
+
+        //锁60帧
+        Application.targetFrameRate = 60;
     }
 
     /// <summary>
@@ -69,5 +72,4 @@ public class GameModeManager : Singleton<GameModeManager>
         CurrentGameMode = newMode;
         EventBus.Publish(new GameModeChangeEvent(CurrentGameMode));
     }
-
 }

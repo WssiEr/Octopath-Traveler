@@ -27,7 +27,7 @@ MonoBehaviour:
     Accuracy: 10
     Evasion: 10
   fieldAnimator: {fileID: 22100000, guid: 103acf4752e66f744abc787340b9b1ea, type: 2}
-  battleAnimator: {fileID: 0}
+  battleAnimator: {fileID: 22100000, guid: e28fe1f3136afaa4aae631fdb7b6013f, type: 2}
   Job: 1
   globalGrowthConfigSO: {fileID: 11400000, guid: 6dce6702241bda841ad54d963364dc46, type: 2}
   growthProfile:

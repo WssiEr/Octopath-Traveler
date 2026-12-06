@@ -125,3 +125,33 @@ public enum StatType
     CurrentMP = 101,
     CurrentBP = 102
 }
+
+public enum EnemyLayoutFormation
+{
+    line = 0,
+    BossTriangle = 1
+}
+
+public enum FadeStyle
+{
+    PanelFade,
+    WipeMask
+}
+
+public enum BattleCommandType
+{
+    Attack,
+    Skill,
+    Defend,
+    Item,
+    Escape
+}
+
+public enum TargetType
+{
+    SingleEnemy,
+    AllEnemies,
+    SingleAlly,
+    AllAllies,
+    Self
+}

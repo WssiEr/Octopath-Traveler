@@ -23,10 +23,12 @@ public class CharacterRuntimeData
     [Serializable]
     public class EquippedItemEntry
     {
-        public EquipSlot slot;//装备槽
+        public EquipSlot slot; //装备槽
         public EquipmentItemSO item;
     }
+
     public List<EquippedItemEntry> EquippedItems = new();
+
     /// <summary>
     /// 创建角色运行时数据。
     /// </summary>
@@ -35,7 +37,7 @@ public class CharacterRuntimeData
     {
         Definition = definition;
         EquipmentStats = StatBlock.Zero;
-
+        Level = definition.baseLevel;
         var stats = GetTotalStats();
         CurrentHP = stats.MaxHP;
         CurrentMP = stats.MaxMP;
@@ -101,6 +103,7 @@ public class CharacterRuntimeData
     {
         CurrentBP = 0;
     }
+
     #endregion
 
 
@@ -116,6 +119,7 @@ public class CharacterRuntimeData
             hasAppliedInitialEquipment = true;
             return;
         }
+
         if (InventoryManager.Instance == null)
             return;
 
@@ -127,8 +131,8 @@ public class CharacterRuntimeData
 
             SetEquippedItem(entry.slot, item);
             InventoryManager.Instance.AddItem(item, 1);
-
         }
+
         hasAppliedInitialEquipment = true;
     }
 
@@ -150,6 +154,7 @@ public class CharacterRuntimeData
 
         RebuildEquipmentStats();
     }
+
     public EquipmentItemSO GetEquippedItem(EquipSlot slot)
     {
         var entry = EquippedItems.Find(entry => entry != null && entry.slot == slot);
@@ -165,6 +170,7 @@ public class CharacterRuntimeData
             if (entry != null && entry.item == targetItem)
                 count++;
         }
+
         return count;
     }
 
@@ -179,8 +185,10 @@ public class CharacterRuntimeData
                 EquippedItems.RemoveAt(i);
                 continue;
             }
+
             merged += entry.item.statBonus;
         }
+
         EquipmentStats = merged;
 
         var total = GetTotalStats();
@@ -190,5 +198,14 @@ public class CharacterRuntimeData
 
     #endregion
 
-}
+    #region 战力评估
 
+    public static int EvaluatePowerFromStats(StatBlock stats)
+    {
+        float score = stats.MaxHP * 0.2f + stats.MaxMP * 0.1f + stats.PAtk * 0.1f + stats.PDef * 0.1f +
+                      stats.MAtk * 0.1f + stats.MDef * 0.1f + stats.Speed * 0.1f;
+        return Mathf.RoundToInt(score);
+    }
+
+    #endregion
+}

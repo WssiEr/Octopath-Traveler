@@ -15,19 +15,19 @@ MonoBehaviour:
   ID: Lyra
   Name: "\u83B1\u62C9"
   Portrait: {fileID: 463951968, guid: 5d1b2675d5820476a9722a0edfc8ab33, type: 3}
-  baseLevel: 1
+  baseLevel: 10
   BaseStats:
     MaxHP: 150
     MaxMP: 60
-    PAtk: 10
-    PDef: 10
-    MAtk: 10
-    MDef: 10
-    Speed: 10
-    Accuracy: 10
-    Evasion: 10
+    PAtk: 30
+    PDef: 30
+    MAtk: 30
+    MDef: 30
+    Speed: 30
+    Accuracy: 30
+    Evasion: 30
   fieldAnimator: {fileID: 22100000, guid: 3805a4a2fdca9bd47b8c849528644077, type: 2}
-  battleAnimator: {fileID: 0}
+  battleAnimator: {fileID: 22100000, guid: 7d192b612cf1cf54c869d83545e35a27, type: 2}
   Job: 4
   globalGrowthConfigSO: {fileID: 11400000, guid: 6dce6702241bda841ad54d963364dc46, type: 2}
   growthProfile:

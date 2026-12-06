@@ -31,7 +31,7 @@ public class RecruitAction : ActionBase
     /// 执行路径行动的具体效果。
     /// </summary>
     /// <param name="context">执行上下文</param>
-    public override void Execute(object context = null)
+    public override void Execute()
     {
         PartyManager.Instance.RecruitMember(CurrentCharacter);
         HideSceneNPC();

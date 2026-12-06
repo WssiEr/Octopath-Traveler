@@ -17,17 +17,17 @@ MonoBehaviour:
   Portrait: {fileID: 463951968, guid: 1aa3939c061aa44f7875021bed33998a, type: 3}
   baseLevel: 1
   BaseStats:
-    MaxHP: 0
-    MaxMP: 0
-    PAtk: 0
-    PDef: 0
-    MAtk: 0
-    MDef: 0
-    Speed: 0
-    Accuracy: 0
-    Evasion: 0
+    MaxHP: 100
+    MaxMP: 100
+    PAtk: 100
+    PDef: 1000
+    MAtk: 100
+    MDef: 100
+    Speed: 100
+    Accuracy: 10
+    Evasion: 10
   fieldAnimator: {fileID: 22100000, guid: 471adc3fe08af8e49ab3be99488c2c9b, type: 2}
-  battleAnimator: {fileID: 0}
+  battleAnimator: {fileID: 22100000, guid: 5d22b2c0402eca3458d21f17a9ea9f2a, type: 2}
   Job: 8
   globalGrowthConfigSO: {fileID: 11400000, guid: 6dce6702241bda841ad54d963364dc46, type: 2}
   growthProfile:
@@ -38,3 +38,5 @@ MonoBehaviour:
     MAtk: 0
     MDef: 0
     Speed: 0
+  EquipableWeaponType: 
+  InitialEquipment: []

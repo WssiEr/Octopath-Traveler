@@ -10,6 +10,9 @@ Recordings/
 .vs/
 .idea/
 .vscode/
+.trae/
+.qoder/
+.screenshots/
 *.csproj
 *.sln
 *.user
